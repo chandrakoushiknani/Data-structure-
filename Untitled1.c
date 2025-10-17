@@ -1,0 +1,31 @@
+#include <stdio.h>
+
+// Union definition
+union Data {
+    int i;
+    float f;
+    char str[20];
+};
+
+int main() {
+    union Data data;
+
+    // Assigning values
+    data.i = 10;
+    printf("Integer: %d\n", data.i);
+
+    data.f = 3.14;
+    printf("Float: %.2f\n", data.f);
+
+    strcpy(data.str, "Hello");
+    printf("String: %s\n", data.str);
+
+    // Checking values
+    printf("\nAfter assigning string:\n");
+    printf("Integer: %d\n", data.i);  // Corrupted
+    printf("Float: %.2f\n", data.f);  // Corrupted
+    printf("String: %s\n", data.str); // Correct
+
+    return 0;
+}
+
